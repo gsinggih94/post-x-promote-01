@@ -35,6 +35,10 @@ try {
     process.exit(1);
   }
   copyFileSync(join(BOT_DIR, 'POST.json'), join(OUTPUT_DIR, 'POST.json'));
+  if (!readFileSync(join(OUTPUT_DIR, 'POST.json')).equals(readFileSync(join(BOT_DIR, 'POST.json')))) {
+    console.error('POST.json copy verification failed: output differs from input.');
+    process.exit(1);
+  }
 } catch (err) {
   console.error(`POST.json could not be copied from ${BOT_DIR}: ${(err as Error).message}`);
   process.exit(1);
